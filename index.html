@@ -1,0 +1,159 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+# Design: Aura/Gradient Mesh with Glassmorphism
+html_template = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ HIGH PRIORITY ⚠️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #ff0080;
+            --secondary: #7928ca;
+        }
+        body {
+            background-color: #000;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Helvetica Neue', sans-serif;
+            margin: 0;
+            color: white;
+            overflow: hidden;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+            position: relative;
+        }
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+            background: linear-gradient(to right, #ff0080, #7928ca);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+        .tag {
+            font-size: 0.7rem;
+            background: rgba(255,255,255,0.1);
+            padding: 5px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .btn {
+            margin-top: 30px;
+            background: white;
+            color: black;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05) rotate(-2deg);
+            background: var(--primary);
+            color: white;
+        }
+        #secret-area {
+            display: none;
+            margin-top: 30px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .main-msg {
+            font-size: 1.4rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+        .deep-cut {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="tag">System Update Available</div>
+        <h1>Wait.</h1>
+        <p>Before you get back to being a main character...</p>
+        
+        <button class="btn" onclick="blast()">CLICK TO UNLOCK</button>
+        
+        <div id="secret-area">
+            <div class="main-msg">You’re actually a W bestie. 🏆</div>
+            <div class="deep-cut">
+                Lowkey, I don't know how you deal with my nonsense 24/7, but thanks for being the one person who actually gets it. Honestly, you're the only one I don't have to "mask" around. <br><br>
+                <b>Anyway, stop being so cool, it’s making the rest of us look bad. 🙄✨</b>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function blast() {
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 7,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#ff0080', '#7928ca']
+              });
+              confetti({
+                particleCount: 7,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#ff0080', '#7928ca']
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+
+            document.getElementById('secret-area').style.display = 'block';
+            document.querySelector('.btn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+"""
+
+@app.route('/')
+def home():
+    return render_template_string(html_template)
+
+if __name__ == '__main__':
+    app.run(debug=True)
